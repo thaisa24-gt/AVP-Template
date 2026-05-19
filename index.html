@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebXR AVP Template</title>
+
+    <link rel="stylesheet" href="index.css" />
+
+    <script>
+      /* Trigger fade-in animations when elements scroll into view */
+      document.addEventListener('DOMContentLoaded', () => {
+        const els = document.querySelectorAll('.fade-in');
+        const check = () =>
+          els.forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight * 0.88)
+              el.classList.add('visible');
+          });
+        window.addEventListener('scroll', check);
+        check();
+      });
+    </script>
+  </head>
+
+  <body id="body_parent" class="noselect">
+
+    <!-- ── Page header ──────────────────────────────────────────────────── -->
+    <div class="title-row">
+      <h1>WebXR AVP Template</h1>
+      <p>
+        A starting point for building spatial data visualisations on
+        Apple Vision Pro and Meta Quest. Swap in your data, customise the
+        wrist controls, and enter XR.
+      </p>
+    </div>
+
+    <!-- ── Main content: info card + scene canvas ───────────────────────── -->
+    <div class="content">
+      <div class="container2 fade-in">
+
+        <!-- Left: info card -->
+        <div class="sidebar">
+          <h2>About This Scene</h2>
+          <p>
+            This template includes cross-platform hand tracking, gesture
+            locomotion, a wrist-mounted control panel, and a debug HUD —
+            all pre-wired and ready to use.
+          </p>
+          <p>
+            Replace the demo objects in <code>src/main.js</code> section&nbsp;4
+            with your own data visualisation. Add wrist UI controls in
+            section&nbsp;5.
+          </p>
+
+          <h3>Navigation</h3>
+          <p>
+            <strong>Desktop</strong> — drag to orbit, scroll to zoom.<br />
+            <strong>XR (Quest)</strong> — left stick to move, right stick to rotate.<br />
+            <strong>XR (AVP &amp; hands)</strong> — right fist to move forward,
+            left fist to move backward, thumb curl to rotate.
+          </p>
+
+          <h3>Wrist Panel</h3>
+          <p>
+            Raise your left hand in XR to reveal the control panel.
+            Pinch with your right hand to drag sliders or tap toggles.
+          </p>
+
+          <h3>Debug HUD</h3>
+          <p>
+            The in-scene billboard shows live input state during development.
+            Toggle it via the debug panel (top-right corner) or call
+            <code>hud.setVisible(false)</code> before shipping.
+          </p>
+        </div>
+
+        <!-- Right: Three.js canvas + XR entry button -->
+        <div class="canvas-wrapper">
+          <div id="app"></div>
+          <div id="xr-button-container"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
